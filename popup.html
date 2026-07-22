@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find and Replace</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+
+<body>
+  <div class="shell">
+    <div class="glow glow-a" aria-hidden="true"></div>
+    <div class="glow glow-b" aria-hidden="true"></div>
+
+    <header>
+      <div class="brand">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="9" fill="currentColor" />
+            <circle cx="13.5" cy="13.5" r="5.25" stroke="#F4F7FB" stroke-width="2.2" />
+            <path d="M17.4 17.4 22 22" stroke="#F4F7FB" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M8 23.5h7" stroke="#FF6B4A" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1>Find &amp; Replace</h1>
+          <p>Troque texto em qualquer página</p>
+        </div>
+      </div>
+      <kbd class="shortcut">Ctrl+Shift+H</kbd>
+    </header>
+
+    <main>
+      <section class="panel">
+        <label class="field">
+          <span class="label">
+            <span class="step">01</span>
+            Procurar
+          </span>
+          <input id="find" type="text" placeholder="O que você quer encontrar…" autocomplete="off" />
+        </label>
+
+        <div class="swap" aria-hidden="true">
+          <span class="swap-line"></span>
+          <span class="swap-icon">
+            <svg viewBox="0 0 20 20" fill="none">
+              <path d="M6 4v9M6 13l-2.5-2.5M6 13l2.5-2.5M14 16V7M14 7l-2.5 2.5M14 7l2.5 2.5" stroke="currentColor"
+                stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="swap-line"></span>
+        </div>
+
+        <label class="field">
+          <span class="label">
+            <span class="step">02</span>
+            Substituir por
+          </span>
+          <input id="replace" type="text" placeholder="O novo texto…" autocomplete="off" />
+        </label>
+      </section>
+
+      <section class="options" aria-label="Opções">
+        <label class="chip">
+          <input id="caseSensitive" type="checkbox" />
+          <span>Aa Maiúsculas</span>
+        </label>
+        <label class="chip">
+          <input id="wholeWord" type="checkbox" />
+          <span>Palavra inteira</span>
+        </label>
+      </section>
+
+      <p id="status" class="status" aria-live="polite"></p>
+
+      <div class="actions">
+        <button id="findBtn" type="button" class="secondary">
+          <span>Contar</span>
+        </button>
+        <button id="replaceBtn" type="button" class="primary">
+          <span>Substituir tudo</span>
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
